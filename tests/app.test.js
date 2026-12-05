@@ -1,0 +1,54 @@
+const request = require('supertest');
+const { abrirBaseDatos } = require('../src/db');
+const { createApp } = require('../src/app');
+
+describe('API de tareas con SQLite', () => {
+  let db;
+  let app;
+
+  beforeEach(async () => {
+    db = await abrirBaseDatos(':memory:');
+    app = createApp(db);
+  });
+
+  afterEach((done) => {
+    db.close(done);
+  });
+
+  test('GET /health responde ok', async () => {
+    const r = await request(app).get('/health');
+    expect(r.status).toBe(200);
+    expect(r.body.estado).toBe('ok');
+  });
+
+  test('POST /api/tareas crea una tarea', async () => {
+    const r = await request(app).post('/api/tareas').send({ titulo: 'Configurar pipeline' });
+    expect(r.status).toBe(201);
+    expect(r.body).toMatchObject({ id: 1, titulo: 'Configurar pipeline', completada: false });
+  });
+
+  test('POST /api/tareas sin título devuelve 400', async () => {
+    const r = await request(app).post('/api/tareas').send({});
+    expect(r.status).toBe(400);
+  });
+
+  test('PATCH /api/tareas/:id alterna completada', async () => {
+    await request(app).post('/api/tareas').send({ titulo: 'Escribir pruebas' });
+    const r = await request(app).patch('/api/tareas/1');
+    expect(r.status).toBe(200);
+    expect(r.body.completada).toBe(true);
+  });
+
+  test('PATCH de una tarea inexistente devuelve 404', async () => {
+    const r = await request(app).patch('/api/tareas/99');
+    expect(r.status).toBe(404);
+  });
+
+  test('GET /metrics cuenta solicitudes y tareas', async () => {
+    await request(app).post('/api/tareas').send({ titulo: 'Medir' });
+    const r = await request(app).get('/metrics');
+    expect(r.status).toBe(200);
+    expect(r.body.tareas).toBe(1);
+    expect(r.body.solicitudes).toBeGreaterThanOrEqual(2);
+  });
+});

@@ -5,7 +5,8 @@
 - \GET /metrics\: expone contadores básicos en memoria (\solicitudes\, \errores\, \	areas\, \segundosActivo\).
 
 ## Consulta de logs
-- El servidor registra cada petición en formato JSON por salida estándar (\metodo\, \uta\, \estado\, \ms\).
+- El servidor registra cada petición en formato JSON por salida estándar (\metodo\, \
+uta\, \estado\, \ms\).
 - En Docker:
   \\\ash
   docker logs -f app-tareas

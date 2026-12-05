@@ -2,7 +2,6 @@
 
 Aplicación web con API REST en Node.js y Express con persistencia en SQLite, contenedorizada con Docker y automatizada mediante un pipeline CI/CD en GitHub Actions.
 
-## Integrantes
 ## Stack Tecnológico
 - **Backend:** Node.js 20, Express, SQLite (etter-sqlite3)
 - **Frontend:** HTML, CSS y JavaScript estático (public/)
@@ -24,3 +23,8 @@ ode:20-alpine) con HEALTHCHECK y volumen persistente
 - [Guía de Instalación y Ejecución](docs/instalacion.md)
 - [Documentación del Pipeline CI/CD](docs/pipeline.md)
 - [Manual de Operaciones y Monitoreo](docs/operaciones.md)
+
+---
+
+**Author:** Leury Brand De Jesus
+**Matrícula:** 2024-1619
